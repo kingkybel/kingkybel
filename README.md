@@ -29,6 +29,43 @@ C++ is my core skill, and these repositories serve as both a mental reminder of 
 - [FixDecoder](https://github.com/kingkybel/FixDecoder) - Tools for decoding and inspecting FIX messages used in trading systems.
 - [FastFuriousTransformation](https://github.com/kingkybel/FastFuriousTransformation) - Lightweight header-only FFT toolkit for embedded-friendly C++ projects. util::FFT implements a Cooley–Tukey radix-2 transform.
 
+### C++ project dependencies
+
+Arrows point from a project to the C++ projects it includes as Git submodules. CMakeCommon is shared build tooling used by these repositories, rather than a C++ library, so it is not shown here.
+
+```mermaid
+flowchart TD
+    DebugTrace
+    TypeTraits
+    PerformanceTimer
+    ContainerConvert
+    StringUtilities
+    RingBuffer
+    JsonObject
+    ThreadUtilities
+    DirectedGraph
+    MessageToObject
+    FixDecoder
+    FastFuriousTransformation
+
+    StringUtilities --> TypeTraits
+    StringUtilities --> ContainerConvert
+    StringUtilities --> DebugTrace
+    RingBuffer --> TypeTraits
+    RingBuffer --> DebugTrace
+    ThreadUtilities --> TypeTraits
+    ThreadUtilities --> DebugTrace
+    DirectedGraph --> TypeTraits
+    DirectedGraph --> ContainerConvert
+    DirectedGraph --> StringUtilities
+    DirectedGraph --> DebugTrace
+    MessageToObject --> TypeTraits
+    MessageToObject --> DebugTrace
+    FixDecoder --> MessageToObject
+    FixDecoder --> DebugTrace
+    FastFuriousTransformation --> DebugTrace
+```
+
 ---
 
 ## CMake
