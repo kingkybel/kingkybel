@@ -31,39 +31,45 @@ C++ is my core skill, and these repositories serve as both a mental reminder of 
 
 ### C++ project dependencies
 
-Arrows point from a project to the C++ projects it includes as Git submodules. CMakeCommon is shared build tooling used by these repositories, rather than a C++ library, so it is not shown here.
+Arrows point from dependencies to the projects that use them. CMakeCommon is shared build tooling used by all the C++ repositories, so it points to the group rather than to each repository individually.
 
 ```mermaid
 flowchart TD
-    DebugTrace
-    TypeTraits
-    PerformanceTimer
-    ContainerConvert
-    StringUtilities
-    RingBuffer
-    JsonObject
-    ThreadUtilities
-    DirectedGraph
-    MessageToObject
-    FixDecoder
-    FastFuriousTransformation
+    CMakeCommon
+    CMakeCommon --> CppRepos
 
-    StringUtilities --> TypeTraits
-    StringUtilities --> ContainerConvert
-    StringUtilities --> DebugTrace
-    RingBuffer --> TypeTraits
-    RingBuffer --> DebugTrace
-    ThreadUtilities --> TypeTraits
-    ThreadUtilities --> DebugTrace
-    DirectedGraph --> TypeTraits
-    DirectedGraph --> ContainerConvert
-    DirectedGraph --> StringUtilities
-    DirectedGraph --> DebugTrace
-    MessageToObject --> TypeTraits
-    MessageToObject --> DebugTrace
-    FixDecoder --> MessageToObject
-    FixDecoder --> DebugTrace
-    FastFuriousTransformation --> DebugTrace
+    subgraph CppRepos["C++ repositories"]
+        DebugTrace
+        TypeTraits
+        PerformanceTimer
+        ContainerConvert
+        StringUtilities
+        RingBuffer
+        JsonObject
+        ThreadUtilities
+        DirectedGraph
+        MessageToObject
+        FixDecoder
+        FastFuriousTransformation
+
+        TypeTraits --> ContainerConvert
+        TypeTraits --> StringUtilities
+        ContainerConvert --> StringUtilities
+        DebugTrace --> StringUtilities
+        TypeTraits --> RingBuffer
+        DebugTrace --> RingBuffer
+        TypeTraits --> ThreadUtilities
+        DebugTrace --> ThreadUtilities
+        TypeTraits --> DirectedGraph
+        ContainerConvert --> DirectedGraph
+        StringUtilities --> DirectedGraph
+        DebugTrace --> DirectedGraph
+        TypeTraits --> MessageToObject
+        DebugTrace --> MessageToObject
+        MessageToObject --> FixDecoder
+        DebugTrace --> FixDecoder
+        DebugTrace --> FastFuriousTransformation
+    end
 ```
 
 ---
