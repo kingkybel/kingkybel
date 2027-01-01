@@ -109,7 +109,56 @@ Python is an additional useful skill I use to aid and accelerate development.
 - [PyError](https://github.com/kingkybel/PyError) - Error handling and exception management library for Python. 
 - [PyProcess](https://github.com/kingkybel/PyProcess) - Comprehensive Python utility library for file system operations and process management.
 - [PyJsonObject](https://github.com/kingkybel/PyJsonObject) - Library for reading and modifying nested JSON values using slash-separated key paths.
+- [PyCppPerformance](https://github.com/kingkybel/PyCppPerformance) - Tools for measuring and visualizing C++ performance.
 - [Python-utilities](https://github.com/kingkybel/Python-utilities) - Handy utility scripts to speed up repetitive development and automation tasks.
+
+### Python project dependencies
+
+Arrows point from each dependency to the project that uses it. Internal package requirements are mapped to their corresponding repositories; external packages are shown separately.
+
+```mermaid
+flowchart TD
+    subgraph PythonRepos["Python repositories"]
+        PyFundamentals
+        PyFlashLogger
+        PyError
+        PyProcess
+        PyJsonObject
+        PyCppPerformance
+        PyPIReleaseTool
+    end
+
+    subgraph PyPIDeps["External packages"]
+        colorama["colorama >= 0.4.6"]
+        Pygments["Pygments >= 2.19.2"]
+        setuptools["setuptools"]
+        flask["flask >= 3.0.0"]
+        psutil["psutil >= 5.0.0"]
+        build["build >= 1.2.2"]
+        twine["twine >= 6.1.0"]
+    end
+
+    PyFundamentals -->|">= 0.4.0"| PyFlashLogger
+    PyFundamentals -->|">= 0.4.4"| PyProcess
+    PyFundamentals -->|">= 0.4.6"| PyJsonObject
+    PyFundamentals -->|">= 0.4.6"| PyCppPerformance
+    PyFlashLogger --> PyError
+    PyFlashLogger -->|">= 2.5.0"| PyProcess
+    PyFlashLogger -->|">= 2.5.0"| PyJsonObject
+    PyFlashLogger -->|">= 2.5.0"| PyCppPerformance
+    PyProcess -->|">= 2.0.3"| PyCppPerformance
+    PyJsonObject -->|">= 0.2.1"| PyCppPerformance
+
+    colorama --> PyFlashLogger
+    Pygments --> PyFlashLogger
+    setuptools --> PyFlashLogger
+    setuptools --> PyProcess
+    setuptools --> PyPIReleaseTool
+    flask --> PyCppPerformance
+    psutil --> PyProcess
+    build --> PyPIReleaseTool
+    twine --> PyPIReleaseTool
+```
 
 ---
 
